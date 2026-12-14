@@ -33,9 +33,11 @@ A small password-protected panel lets the site owner update content without touc
 
 ### Production setup (Vercel)
 
-1. **GitHub token:** GitHub → Settings → Developer settings → Fine-grained tokens → generate a token for **only this repository** with **Contents: Read and write**.
-2. **Vercel environment variables** (Production): `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `NEXT_PUBLIC_SITE_URL`, `GITHUB_TOKEN`, `GITHUB_REPO`, `GITHUB_BRANCH`.
+1. **GitHub token:** signed in as the account that owns the deployed repo (`alokmisra`), go to GitHub → Settings → Developer settings → Fine-grained tokens → generate a token for **only `alokmisra/alok-misra`** with **Contents: Read and write**. (Fine-grained tokens can't be scoped to a repo you're only a collaborator on.)
+2. **Vercel environment variables** (Production): `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `NEXT_PUBLIC_SITE_URL`, `GITHUB_TOKEN`, `GITHUB_REPO=alokmisra/alok-misra`, `GITHUB_BRANCH=main`.
 3. Redeploy. The panel is at `https://yourdomain.com/admin`.
+
+Admin edits are committed to `alokmisra/alok-misra`, so sync your fork (`gh repo sync iteshxt/alok-misra`) before starting new code changes.
 
 To change the password, update `ADMIN_PASSWORD` in Vercel and redeploy. To sign everyone out, change `ADMIN_SESSION_SECRET`.
 
