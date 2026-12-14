@@ -5,30 +5,30 @@ import { Navbar } from "../../components/Navbar";
 import { EvaluationFooter } from "../../components/EvaluationFooter";
 import { useRouter } from "next/navigation";
 import { fetchGroupPublic } from "../../lib/api";
-
-const GROUPS_CONFIG = [
-  {
-    token: "51674b6e-4e21-406c-84bf-210f6027b841",
-  },
-  {
-    token: "7a733883-2b79-46bb-852a-e40952a65167",
-  },
-];
+import { evaluationGroups } from "../../data/evaluation";
 
 interface GroupCardProps {
   name: string;
-  token: string;
   expiresAt: number;
-  router: any;
+  /** Current unix time (seconds), captured outside render */
+  now: number;
+  router: ReturnType<typeof useRouter>;
+}
+
+interface LoadedGroup {
+  token: string;
+  name: string;
+  expiresAt: number;
+  mentorName?: string;
 }
 
 function GroupCard({
   name,
-  token,
   expiresAt,
+  now,
   router,
 }: GroupCardProps) {
-  const expired = expiresAt > 0 && expiresAt < Math.floor(Date.now() / 1000);
+  const expired = expiresAt > 0 && expiresAt < now;
 
   const handleClick = () => {
     router.push(`/evaluation/${name}/submit`);
@@ -125,19 +125,20 @@ function SkeletonCard() {
 
 export default function EvaluationLandingPage() {
   const router = useRouter();
-  const [groups, setGroups] = useState<any[]>([]);
+  const [groups, setGroups] = useState<LoadedGroup[]>([]);
   const [loading, setLoading] = useState(true);
+  const [now, setNow] = useState(0);
 
   useEffect(() => {
     let active = true;
     const fetchGroups = async () => {
       try {
-        const fetched = await Promise.all(
-          GROUPS_CONFIG.map(async (cfg) => {
+        const fetched: LoadedGroup[] = await Promise.all(
+          evaluationGroups.map(async (cfg) => {
             try {
               const info = await fetchGroupPublic(cfg.token);
               return {
-                ...cfg,
+                token: cfg.token,
                 name: info.name,
                 expiresAt: info.expires_at,
                 mentorName: info.mentor_name,
@@ -146,15 +147,16 @@ export default function EvaluationLandingPage() {
               console.error(`Failed to fetch info for token ${cfg.token}:`, err);
               // Fallback
               return {
-                ...cfg,
-                name: cfg.token === "51674b6e-4e21-406c-84bf-210f6027b841" ? "DB_CSE332" : "FT_CSE332",
-                expiresAt: cfg.token === "51674b6e-4e21-406c-84bf-210f6027b841" ? 1779730570 : 1779730597,
+                token: cfg.token,
+                name: cfg.fallbackName,
+                expiresAt: cfg.fallbackExpiresAt,
                 mentorName: "Dr. Alok Misra",
               };
             }
           })
         );
         if (active) {
+          setNow(Math.floor(Date.now() / 1000));
           setGroups(fetched);
           setLoading(false);
         }
@@ -218,8 +220,8 @@ export default function EvaluationLandingPage() {
                 <GroupCard
                   key={group.token}
                   name={group.name}
-                  token={group.token}
                   expiresAt={group.expiresAt}
+                  now={now}
                   router={router}
                 />
               ))

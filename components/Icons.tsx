@@ -1,3 +1,5 @@
+import type React from "react";
+
 // Inline SVG icons – pixel-matched to the Figma design
 
 /* ── Stats bar icons ─────────────────────────────────────────────── */
@@ -82,7 +84,7 @@ export function IconQuote({ className }: { className?: string }) {
     </svg>
   );
 }
-export function IconPin({ size = 14, className, style }: { size?: number, className?: string, style?: any }) {
+export function IconPin({ size = 14, className, style }: { size?: number, className?: string, style?: React.CSSProperties }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} style={style}>
       <path d="M12 2v8" />
@@ -94,7 +96,7 @@ export function IconPin({ size = 14, className, style }: { size?: number, classN
 }
 
 /** Quote double icon for Citations stat */
-export function IconQuoteDouble({ size = 28, className, style }: { size?: number, className?: string, style?: any }) {
+export function IconQuoteDouble({ size = 28, className, style }: { size?: number, className?: string, style?: React.CSSProperties }) {
   return (
     <svg width={size} height={size} viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={className} style={style}>
       <path d="M8.5 17.5c2.5-1 4.5-3.5 4.5-6.5H9c0-2.5 1.5-4 4-4v1c-1.5 0-2.5 1-2.5 2.5h3c0 2.5-1.5 5-5 7zm10 0c2.5-1 4.5-3.5 4.5-6.5h-4c0-2.5 1.5-4 4-4v1c-1.5 0-2.5 1-2.5 2.5h3c0 2.5-1.5 5-5 7z" />

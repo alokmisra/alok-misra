@@ -2,20 +2,20 @@ import { getSortedBlogsData } from "../../../lib/blog";
 import { Navbar } from "../../../components/Navbar";
 import { Footer } from "../../../components/Footer";
 import { professor } from "../../../data/portfolio";
-import { IconMail } from "../../../components/Icons";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const allPosts = getSortedBlogsData();
-  const post = allPosts.find((p: any) => p.id === slug || p.slug === slug);
+  const post = allPosts.find((p) => p.id === slug || p.slug === slug);
 
   if (!post) {
     notFound();
   }
 
-  const { name, about, profiles, profileImage, description } = professor;
+  const { name, profiles, profileImage, description } = professor;
   const email = "alok.misra@lpu.co.in";
 
   return (
@@ -135,7 +135,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 border: "2px solid var(--gold)",
                 flexShrink: 0 
               }}>
-                <img src={profileImage} alt={name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                <Image src={profileImage} alt={name} width={120} height={120} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
               </div>
               <div>
                 <h3 style={{ fontSize: "1.25rem", fontFamily: "var(--font-heading)" }}>{name}</h3>

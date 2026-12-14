@@ -1,10 +1,10 @@
 import { professor } from "@/data/portfolio";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { IconMail, IconArrowRight } from "@/components/Icons";
+import { IconMail } from "@/components/Icons";
 
 export default function ContactPage() {
-  const { name, profiles } = professor;
+  const { profiles } = professor;
 
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>

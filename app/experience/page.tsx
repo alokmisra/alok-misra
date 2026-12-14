@@ -1,10 +1,9 @@
 import { professor } from "@/data/portfolio";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { IconExperience, IconStudents } from "@/components/Icons";
 
 export default function ExperiencePage() {
-  const { name, experience } = professor;
+  const { experience } = professor;
 
   const employment = experience.filter(item => item.type === "employment");
   const education = experience.filter(item => item.type === "education");
@@ -31,7 +30,7 @@ export default function ExperiencePage() {
             </h2>
 
             <div className="experience-timeline" style={{ position: "relative", paddingLeft: "30px", borderLeft: "2px solid var(--border)" }}>
-              {employment.map((job: any, idx) => (
+              {employment.map((job, idx) => (
                 <div key={idx} className="experience-item" style={{ marginBottom: "60px", position: "relative" }}>
                   {/* Dot on timeline */}
                   <div className="experience-dot" style={{ 
@@ -79,7 +78,7 @@ export default function ExperiencePage() {
                             Institution Website
                           </a>
                         )}
-                        {job.identifiers && Object.entries(job.identifiers).map(([key, val]: any) => {
+                        {job.identifiers && Object.entries(job.identifiers).map(([key, val]: [string, string]) => {
                           let link = val;
                           if (key === "WIKIDATA" && !val.startsWith("http")) link = `https://www.wikidata.org/wiki/${val}`;
                           if (key === "ROR" && !val.startsWith("http")) link = `https://ror.org/${val}`;
@@ -128,7 +127,7 @@ export default function ExperiencePage() {
               gridTemplateColumns: "repeat(auto-fit, minmax(350px, 1fr))", 
               gap: "30px" 
             }}>
-              {education.map((edu: any, idx) => (
+              {education.map((edu, idx) => (
                 <div key={idx} style={{ 
                   background: "var(--surface)", 
                   padding: "40px", 
@@ -161,7 +160,7 @@ export default function ExperiencePage() {
                         Website →
                       </a>
                     )}
-                    {edu.identifiers && Object.entries(edu.identifiers).map(([key, val]: any) => {
+                    {edu.identifiers && Object.entries(edu.identifiers).map(([key, val]: [string, string]) => {
                       let link = val;
                       if (key === "WIKIDATA" && !val.startsWith("http")) link = `https://www.wikidata.org/wiki/${val}`;
                       if (key === "ROR" && !val.startsWith("http")) link = `https://ror.org/${val}`;

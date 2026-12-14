@@ -1,4 +1,14 @@
-export const experience = [
+export interface ExperienceItem {
+  title: string;
+  institution: string;
+  period: string;
+  description: string;
+  type: "employment" | "education";
+  url?: string;
+  identifiers?: Record<string, string>;
+}
+
+export const experience: readonly ExperienceItem[] = [
   {
     title: "Professor, DevOps (School of Computer Science and Engineering)",
     institution: "Lovely Professional University",
@@ -44,4 +54,4 @@ export const experience = [
     url: "http://www.iitg.ac.in",
     identifiers: { RINGGOLD: "28678", ISNI: "0000000118878311" }
   }
-] as const;
+];

@@ -27,6 +27,8 @@ export function EvaluationFooter() {
         {/* Left Section: Logo & Description */}
         <div style={{ display: "flex", flexDirection: "column", gap: "12px", minWidth: "260px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            {/* Remote SVG logo: next/image adds no benefit for SVGs and would need remotePatterns config */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="https://www.dialabs.tech/icon0.svg"
               alt="DiaLabs Logo"

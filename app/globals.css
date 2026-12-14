@@ -1441,3 +1441,19 @@ img {
   animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   animation-delay: 0.36s;
 }
+/* ── Guidance page: 3-up summary variant of the stats card ─────────── */
+.stats-card.stats-card--three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.stats-card--three .stat-item {
+  border-bottom: none !important;
+}
+
+.stats-card--three .stat-item:nth-child(2)::after {
+  display: block;
+}
+
+.stats-card--three .stat-item:last-child::after {
+  display: none !important;
+}

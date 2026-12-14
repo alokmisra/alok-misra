@@ -3,8 +3,9 @@
 import { useState } from "react";
 import { IconPin } from "@/components/Icons";
 import Link from "next/link";
+import type { BlogPost } from "@/lib/blog-format";
 
-export default function BlogClient({ allPosts }: { allPosts: any[] }) {
+export default function BlogClient({ allPosts }: { allPosts: BlogPost[] }) {
   const [activeFilter, setActiveFilter] = useState("All");
 
   // Get unique tags for filters
