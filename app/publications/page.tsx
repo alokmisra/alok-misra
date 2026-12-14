@@ -1,12 +1,11 @@
 import { professor } from "@/data/portfolio";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { IconPublications, IconArrowRight } from "@/components/Icons";
 
 import { PublicationsList } from "@/components/PublicationsList";
 
 export default function PublicationsPage() {
-  const { name, publications, profiles } = professor;
+  const { publications, profiles } = professor;
 
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>

@@ -1,24 +1,33 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
+import { useSyncExternalStore } from "react";
 import { professor } from "@/data/portfolio";
 
-export function Footer() {
-  const { name, title, profiles, navLinks } = professor;
-  const [theme, setTheme] = useState("light");
-  const [mounted, setMounted] = useState(false);
+const THEME_EVENT = "themechange";
 
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("theme") || "light";
-    setTheme(savedTheme);
-    setMounted(true);
-  }, []);
+function subscribeTheme(callback: () => void) {
+  window.addEventListener(THEME_EVENT, callback);
+  return () => window.removeEventListener(THEME_EVENT, callback);
+}
+
+// The inline script in layout.tsx sets data-theme before hydration,
+// so the attribute is the source of truth on the client.
+const getThemeSnapshot = () =>
+  document.documentElement.getAttribute("data-theme") || "light";
+
+// null on the server = "not mounted yet", which keeps the toggle neutral until hydration
+const getServerThemeSnapshot = () => null;
+
+export function Footer() {
+  const { name, title, profiles } = professor;
+  const currentTheme = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getServerThemeSnapshot);
+  const mounted = currentTheme !== null;
+  const theme = currentTheme ?? "light";
 
   const handleThemeChange = (newTheme: string) => {
-    setTheme(newTheme);
     localStorage.setItem("theme", newTheme);
     document.documentElement.setAttribute("data-theme", newTheme);
+    window.dispatchEvent(new Event(THEME_EVENT));
   };
 
   return (

@@ -21,7 +21,7 @@ const statIconMap: Record<string, React.FC<{ size?: number }>> = {
 };
 
 export default function HomePage() {
-  const { name, title, welcomeTag, heroHeading, description, quote, profileImage, navLinks, buttons, stats, about, researchInterests } =
+  const { name, welcomeTag, heroHeading, description, quote, profileImage, buttons, stats, about, researchInterests } =
     professor;
 
   const currentAffiliation = professor.experience.find(

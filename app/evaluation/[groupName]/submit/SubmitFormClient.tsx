@@ -9,6 +9,7 @@ import {
   confirmUpload,
   type GroupPublicInfo,
 } from "../../../../lib/api";
+import { getGroupToken } from "../../../../data/evaluation";
 
 // ── Icons (Inline SVGs to keep dependencies clean and simple) ────────────────
 const CalendarIcon = () => (
@@ -63,16 +64,11 @@ interface SubmitFormClientProps {
   groupName: string;
 }
 
-const GROUP_TOKENS: Record<string, string> = {
-  "DB_CSE332": "51674b6e-4e21-406c-84bf-210f6027b841",
-  "FT_CSE332": "7a733883-2b79-46bb-852a-e40952a65167"
-};
-
 export default function SubmitFormClient({ groupName }: SubmitFormClientProps) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const decodedGroupName = decodeURIComponent(groupName);
-  const token = searchParams.get("token") || GROUP_TOKENS[decodedGroupName] || "";
+  const token = searchParams.get("token") || getGroupToken(decodedGroupName) || "";
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -103,7 +99,7 @@ export default function SubmitFormClient({ groupName }: SubmitFormClientProps) {
       try {
         const info = await fetchGroupPublic(token);
         setGroupInfo(info);
-      } catch (err: any) {
+      } catch (err) {
         console.warn("Failed to load group info, using defaults:", err);
         setGroupInfo({
           id: "default",
@@ -218,14 +214,15 @@ export default function SubmitFormClient({ groupName }: SubmitFormClientProps) {
         });
 
         setIsSubmitted(true);
-      } catch (err: any) {
+      } catch (err) {
+        const message = err instanceof Error ? err.message : "";
         if (
-          err?.message?.includes("resubmission limit") ||
-          err?.message?.includes("LIMIT_REACHED")
+          message.includes("resubmission limit") ||
+          message.includes("LIMIT_REACHED")
         ) {
           setShowLimitModal(true);
         } else {
-          setError(err?.message ?? "Submission failed. Please try again.");
+          setError(message || "Submission failed. Please try again.");
         }
       } finally {
         setIsSubmitting(false);

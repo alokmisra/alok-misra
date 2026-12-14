@@ -1,18 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { IconPublications, IconArrowRight } from "@/components/Icons";
+import type { Publication } from "@/data/publications";
 
-interface Publication {
-  title: string;
-  journal: string;
-  year: string;
-  doi: string;
-  type?: string;
-  contributors?: string;
-}
-
-export function PublicationsList({ publications }: { publications: readonly any[] }) {
+export function PublicationsList({ publications }: { publications: readonly Publication[] }) {
   const [currentPage, setCurrentPage] = useState(1);
   const [activeFilter, setActiveFilter] = useState("All");
   const [sortBy, setSortBy] = useState("Newest");
@@ -22,7 +13,7 @@ export function PublicationsList({ publications }: { publications: readonly any[
   const sortOptions = ["Newest", "Oldest", "Title (A-Z)"];
 
   // Deriving unique categories for the filter
-  const categories = ["All", ...Array.from(new Set(publications.map(p => p.type).filter(Boolean)))];
+  const categories = ["All", ...Array.from(new Set(publications.map(p => p.type).filter((t): t is string => Boolean(t))))];
 
   const filteredPublications = [...publications]
     .filter(pub => activeFilter === "All" || pub.type === activeFilter)
@@ -164,7 +155,7 @@ export function PublicationsList({ publications }: { publications: readonly any[
         </div>
         
         <div style={{ fontSize: "0.9rem", color: "var(--text-muted)", fontStyle: "italic" }}>
-          Showing {filteredPublications.length} results for "{activeFilter}" sorted by {sortBy}
+          Showing {filteredPublications.length} results for &ldquo;{activeFilter}&rdquo; sorted by {sortBy}
         </div>
       </div>
 
